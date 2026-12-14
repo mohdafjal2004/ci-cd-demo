@@ -42,11 +42,14 @@ jobs:
       name: production
       url: https://cozy-druid-ebac25.netlify.app
     steps:
-      - name: 6. Get dist folder from build job
+      - name: 6. Get code from latest push by the user
+        uses: actions/checkout@v4
+
+      - name: 7. Get dist folder from build job
         uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
 
-      - name: 7. Deploy to Netlify Prod
-        run: npx netlify deploy --prod --dir=dist --site ${{ secrets.NETLIFY_SITE_ID }} --auth ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      - name: 8. Deploy to Netlify Prod - Do NOT build again
+        run: npx netlify deploy --prod --build=false --dir=dist --site ${{ secrets.NETLIFY_SITE_ID }} --auth ${{ secrets.NETLIFY_AUTH_TOKEN }}
