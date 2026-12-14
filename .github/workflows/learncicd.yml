@@ -1,0 +1,29 @@
+name: CI - Test and Build learning with fun
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Get code
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: 'npm'
+
+      - name: 3. Install
+        run: npm ci
+
+      - name: 4. Build
+        run: npm run build
+
+
+
