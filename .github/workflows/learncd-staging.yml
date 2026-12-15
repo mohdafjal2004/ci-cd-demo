@@ -52,4 +52,4 @@ jobs:
           path: dist
 
       - name: 8. Deploy to Netlify Staging
-        run: run: npx netlify deploy --prod --no-build --dir=dist --site ${{ secrets.NETLIFY_STAGING_SITE_ID }} --auth ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: npx netlify deploy --prod --no-build --dir=dist --site ${{ secrets.NETLIFY_STAGING_SITE_ID }} --auth ${{ secrets.NETLIFY_AUTH_TOKEN }}
