@@ -1,0 +1,55 @@
+name: CD - Deploy to Staging
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "netlify-staging"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Get code from latest push by the user
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node for this new code pushed
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: 'npm'
+
+      - name: 3. Install the new libraries according to the package-lock.json, so it is ci = clean install
+        run: npm ci
+
+      - name: 4. Build for Staging
+        run: npm run build
+
+      - name: 5. Upload dist which is created after running step 4
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://cicdstaging.netlify.app
+    steps:
+      - name: 6. Get code from latest push by the user
+        uses: actions/checkout@v4
+
+      - name: 7. Get dist folder from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: 8. Deploy to Netlify Staging
+        run: npx netlify deploy --no-build --dir=dist --site ${{ secrets.NETLIFY_STAGING_SITE_ID }} --auth ${{ secrets.NETLIFY_AUTH_TOKEN }}
