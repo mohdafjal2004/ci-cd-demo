@@ -16,7 +16,7 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          THis is the test stuff1
+          THis is the test stuff2
         </div>
         <button
           type="button"
