@@ -16,10 +16,7 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1>Kya get started</h1>
-          <p>
-            FUCK this stuff here <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+          THis is the test stuff
         </div>
         <button
           type="button"
